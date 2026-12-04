@@ -70,12 +70,18 @@ Wichtige Bereiche:
 
 ## Letzte Veröffentlichung
 
+Am 04.12.2026 wurde anschließend die Handy-Änderung 55d82b0 (Ruckeln am Handy beheben)
+zusammen mit der Korrektur fee7010 (Wellen-Animation nach Tabwechsel) veröffentlicht: 35
+HTML-Seiten und zwei neue Dateien in `_astro`. Alle 35 Seiten stimmen per Prüfsumme mit dem
+Build von fee7010 überein. Nicht übertragen wurden die Weiterleitungen unter `consulting/`,
+Prompt Studio, Praxis-Hub, `.well-known` und `.htaccess`. Sicherung der 35 Seiten davor:
+`C:/NextCourse Website -Projekte/project-snapshots/live-vor-handy-2026-12-04`.
+
 Am 03. und 04.12.2026 wurden einzelne Dateien bei IONOS ersetzt: die neue Aufnahme
 `audio/gruendungsgeschichte.mp3`, danach Startseite (Booklet von heftzweck.de), Über-Seite
 und Datenschutzerklärung sowie die neue Stildatei `_astro/index.DsfwdDMi.css`. Grundlage war
-der Live-Stand 5acaae9 plus diese Änderungen. **Noch nicht live** ist 55d82b0 (Ruckeln am
-Handy beheben). Auf den übrigen Seiten fehlt live nur die CSP-Freigabe für heftzweck.de, die
-dort nicht gebraucht wird. Sicherung der drei Seiten davor:
+der Live-Stand 5acaae9 plus diese Änderungen.
+Sicherung der drei Seiten davor:
 `C:/NextCourse Website -Projekte/project-snapshots/live-vor-booklet-2026-12-04`.
 
 Am 08.10.2026 wurde `main` 5acaae9 bei IONOS veröffentlicht (Booklet-Inhalte, gekürzte
