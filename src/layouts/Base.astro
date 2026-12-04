@@ -130,6 +130,7 @@ const serializedJsonLd = JSON.stringify(jsonLd ?? orgSchema).replace(/</g, '\\u0
       let ambientWidth = 0;
       let ambientHeight = 0;
       let ambientTime = 0;
+      let ambientFrame = 0;
 
       const sizeAmbient = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -188,16 +189,18 @@ const serializedJsonLd = JSON.stringify(jsonLd ?? orgSchema).replace(/</g, '\\u0
         }
 
         ambientTime++;
-        if (!reduced && !document.hidden) { requestAnimationFrame(drawAmbient); }
+        if (!reduced && !document.hidden) { ambientFrame = requestAnimationFrame(drawAmbient); }
       };
-      // Im Hintergrund-Tab pausieren, beim Zurückkehren fortsetzen.
+      // Im Hintergrund-Tab pausieren, beim Zurückkehren fortsetzen. Ein noch wartendes Bild vorher
+      // abbrechen, sonst läuft nach jedem Tabwechsel eine weitere Animation mit.
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && !reduced) requestAnimationFrame(drawAmbient);
+        cancelAnimationFrame(ambientFrame);
+        if (!document.hidden && !reduced) ambientFrame = requestAnimationFrame(drawAmbient);
       });
 
       sizeAmbient();
       if (reduced) { ambientTime = 80; drawAmbient(); }
-      else { requestAnimationFrame(drawAmbient); }
+      else { ambientFrame = requestAnimationFrame(drawAmbient); }
       window.addEventListener('resize', () => {
         sizeAmbient();
         if (reduced) { drawAmbient(); }
