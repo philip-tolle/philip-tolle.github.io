@@ -76,7 +76,7 @@ und Datenschutzerklärung sowie die neue Stildatei `_astro/index.DsfwdDMi.css`. 
 der Live-Stand 5acaae9 plus diese Änderungen. **Noch nicht live** ist 55d82b0 (Ruckeln am
 Handy beheben). Auf den übrigen Seiten fehlt live nur die CSP-Freigabe für heftzweck.de, die
 dort nicht gebraucht wird. Sicherung der drei Seiten davor:
-`C:NextCourse Website -Projekteproject-snapshotslive-vor-booklet-2026-12-04`.
+`C:/NextCourse Website -Projekte/project-snapshots/live-vor-booklet-2026-12-04`.
 
 Am 08.10.2026 wurde `main` 5acaae9 bei IONOS veröffentlicht (Booklet-Inhalte, gekürzte
 Handyversion, dezente Knöpfe, Kontaktblock nur auf der Startseite). Sicherung davor:
