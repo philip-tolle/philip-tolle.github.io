@@ -1,0 +1,33 @@
+---
+// Booklet zum Durchblättern, eingebettet von heftzweck.de.
+// Die Adresse muss in der Content-Security-Policy (layouts/Base.astro, frame-src) erlaubt sein
+// und ist in der Datenschutzerklärung (Abschnitt 8) beschrieben.
+const bookletUrl = 'https://heftzweck.de/b/nextcourse-booklet-hell-entwurf-booklets-15-4-x-21-6-cm-3?einbetten=1';
+// Sobald heftzweck.de eine öffentliche Startseite hat, hier die Adresse eintragen: Der Name wird dann zum Link.
+const heftzweckUrl = '';
+---
+<section class="home-booklet nc-section nc-shell nc-paper" id="booklet" data-wave-tone="dark" aria-labelledby="booklet-title">
+  <div class="home-booklet__intro reveal">
+    <h2 id="booklet-title">Unser Booklet zum Durchblättern.</h2>
+    <p>Auf 16 Seiten steht, was wir übernehmen, wie ein Projekt abläuft und nach welchen Regeln wir abrechnen.</p>
+  </div>
+  <div class="home-booklet__viewer">
+    <iframe src={bookletUrl} title="NextCourse Booklet" loading="lazy" allowfullscreen></iframe>
+    <p class="home-booklet__credit">Erstellt mit {heftzweckUrl ? <a href={heftzweckUrl} target="_blank" rel="noopener">heftzweck.de</a> : 'heftzweck.de'}, unserem eigenen Tool.</p>
+  </div>
+</section>
+
+<style>
+  .home-booklet{padding-top:0;scroll-margin-top:5rem}
+  .home-booklet__intro{text-align:center;max-width:58rem;margin:0 auto clamp(2rem,3.5vw,4rem)}
+  .home-booklet__intro h2{margin-bottom:1.2rem}
+  .home-booklet__intro p{margin:0 auto;color:var(--nc-muted);max-width:54ch}
+  /* Breite so begrenzen, dass eine Doppelseite samt Bedienleiste ins Fenster passt. */
+  .home-booklet__viewer{width:min(100%,82rem,max(40rem,calc((100svh - 8rem) * 1.426)));margin-inline:auto}
+  .home-booklet iframe{display:block;width:100%;aspect-ratio:1.426;border:0;border-radius:.75rem;background:#e2dfd5}
+  .home-booklet__credit{max-width:none;margin:1rem 0 0;text-align:center;font-size:.8rem;color:var(--nc-muted)}
+  .home-booklet__credit a{text-underline-offset:.25em}
+  /* Auf Tablet und Handy zeigt das Booklet Einzelseiten und braucht dafür ein hohes Format. */
+  @media(max-width:859px) and (orientation:portrait){.home-booklet iframe{aspect-ratio:4/5}}
+  @media(max-width:699px){.home-booklet__viewer{width:100%}.home-booklet iframe{aspect-ratio:335/520}}
+</style>
