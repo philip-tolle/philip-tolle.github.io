@@ -13,7 +13,13 @@ const heftzweckUrl = '';
   </div>
   <div class="home-booklet__viewer">
     <iframe src={bookletUrl} title="NextCourse Booklet" loading="lazy" allowfullscreen></iframe>
-    <p class="home-booklet__credit">Erstellt mit {heftzweckUrl ? <a href={heftzweckUrl} target="_blank" rel="noopener">heftzweck.de</a> : 'heftzweck.de'}, unserem eigenen Tool.</p>
+  </div>
+  <div class="home-booklet__tool reveal">
+    <div>
+      <p class="home-booklet__tool-name">Erstellt mit {heftzweckUrl ? <a href={heftzweckUrl} target="_blank" rel="noopener">heftzweck.de</a> : <strong>heftzweck.de</strong>}, unserem eigenen Tool.</p>
+      <p>Damit setzen wir auch Ihre Speisekarte, Ihre Gästemappe oder Flyer um: zum Durchblättern am Bildschirm, mit Suche und Vorlesefunktion.</p>
+    </div>
+    <a class="nc-textlink" href="/operation/karten-unterlagen/">Karten & Unterlagen <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -25,9 +31,13 @@ const heftzweckUrl = '';
   /* Breite so begrenzen, dass eine Doppelseite samt Bedienleiste ins Fenster passt. */
   .home-booklet__viewer{width:min(100%,82rem,max(40rem,calc((100svh - 8rem) * 1.426)));margin-inline:auto}
   .home-booklet iframe{display:block;width:100%;aspect-ratio:1.426;border:0;border-radius:.75rem;background:#e2dfd5}
-  .home-booklet__credit{max-width:none;margin:1rem 0 0;text-align:center;font-size:.8rem;color:var(--nc-muted)}
-  .home-booklet__credit a{text-underline-offset:.25em}
+  /* Hinweis auf heftzweck.de: so breit wie das Booklet, durch eine Haarlinie abgesetzt. */
+  .home-booklet__tool{width:min(100%,82rem,max(40rem,calc((100svh - 8rem) * 1.426)));margin:clamp(1.5rem,2.5vw,2.5rem) auto 0;padding-top:clamp(1.2rem,2vw,1.8rem);border-top:1px solid var(--nc-rule);display:flex;align-items:center;justify-content:space-between;gap:1rem 3rem}
+  .home-booklet__tool p{margin:0;max-width:60ch;color:var(--nc-muted)}
+  .home-booklet__tool .home-booklet__tool-name{color:inherit;font-size:clamp(1.05rem,.95rem + .3vw,1.3rem);margin-bottom:.35rem}
+  .home-booklet__tool-name a{font-weight:600;text-underline-offset:.25em}
+  .home-booklet__tool .nc-textlink{flex:none}
   /* Auf Tablet und Handy zeigt das Booklet Einzelseiten und braucht dafür ein hohes Format. */
   @media(max-width:859px) and (orientation:portrait){.home-booklet iframe{aspect-ratio:4/5}}
-  @media(max-width:699px){.home-booklet__viewer{width:100%}.home-booklet iframe{aspect-ratio:335/520}}
+  @media(max-width:699px){.home-booklet__viewer,.home-booklet__tool{width:100%}.home-booklet__tool{flex-direction:column;align-items:flex-start}.home-booklet iframe{aspect-ratio:335/520}}
 </style>
