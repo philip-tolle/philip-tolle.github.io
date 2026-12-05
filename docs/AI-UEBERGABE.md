@@ -70,6 +70,11 @@ Wichtige Bereiche:
 
 ## Letzte Veröffentlichung
 
+Am 05.12.2026 ging der Hinweis auf heftzweck.de unter dem Booklet live (b9c91d9): nur
+`index.html` und die neue Stildatei `_astro/index.DytUtCJK.css`. Beide stimmen per Prüfsumme
+mit dem Build überein. Sicherung der Startseite davor:
+`C:/NextCourse Website -Projekte/project-snapshots/live-vor-heftzweck-hinweis-2026-12-05`.
+
 Am 04.12.2026 wurde anschließend die Handy-Änderung 55d82b0 (Ruckeln am Handy beheben)
 zusammen mit der Korrektur fee7010 (Wellen-Animation nach Tabwechsel) veröffentlicht: 35
 HTML-Seiten und zwei neue Dateien in `_astro`. Alle 35 Seiten stimmen per Prüfsumme mit dem
